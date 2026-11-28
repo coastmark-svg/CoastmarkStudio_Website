@@ -9,9 +9,10 @@ import {
   Briefcase,
   CalendarCheck,
   ChevronDown,
-  ClipboardList,
+  ChevronLeft,
+  ChevronRight,
   Clock,
-  Compass,
+  Download,
   ExternalLink,
   FileText,
   Layers,
@@ -50,60 +51,51 @@ const PAGE_TITLES: Record<Exclude<PageId, 'home'>, string> = {
   'how-coastmark-can-help': 'How Coastmark Can Help.',
 };
 
-const RESOURCE_GUIDES: readonly {
+interface ResourceTipItem {
   id: string;
   title: string;
-  subtitle: string;
-  icon: LucideIcon;
-  items: readonly string[];
-}[] = [
+  thumbnailSrc?: string;
+  thumbnailAlt?: string;
+  downloadHref?: string;
+  downloadFilename?: string;
+}
+
+const RESOURCE_TIPS: readonly ResourceTipItem[] = [
   {
-    id: 'admin-checklist',
+    id: 'weekly-administrative-checklist',
     title: 'Weekly Administrative Checklist',
-    subtitle: 'Simple habits to keep day-to-day operations clear and organized.',
-    icon: ClipboardList,
-    items: [
-      'Review and flag priority customer inquiries before noon',
-      'Confirm upcoming calendar appointments and follow-up dates',
-      'File invoices, receipts, and client documents into consistent folders',
-      'Set aside a brief end-of-week block to clear outstanding admin items',
-    ],
+    thumbnailSrc: '/assets/aistudio/file_00000000f0ec81f584bf884e4545ba3d_3ec5a997.png',
+    thumbnailAlt:
+      'Coastmark Business Studio Weekly Administrative Checklist downloadable tip sheet thumbnail.',
+    downloadHref: '/assets/aistudio/file_00000000229081f59feee165a05e5079_9d28e23b.png',
+    downloadFilename: 'Coastmark-Weekly-Administrative-Checklist.png',
   },
   {
-    id: 'social-planning',
-    title: 'Social Media Planning Rhythm',
-    subtitle: 'Stay visible online without scrambling for ideas each week.',
-    icon: Share2,
-    items: [
-      'Rotate between featured services, behind-the-scenes work, and seasonal tips',
-      'Pair one clean visual graphic with a concise, clear call to action',
-      'Maintain a consistent posting cadence across Facebook and Instagram',
-      'Review engagement monthly to see which topics resonate most with customers',
-    ],
+    id: 'brand-consistency-quick-reference',
+    title: 'Brand Consistency Quick-Reference Sheet',
+    thumbnailSrc: '/assets/aistudio/file_00000000786c81f5b7a5dde702eca22c_8bf84745.png',
+    thumbnailAlt:
+      'Coastmark Business Studio Brand Consistency Quick-Reference Sheet downloadable tip sheet thumbnail.',
+    downloadHref: '/assets/aistudio/file_000000005ac081f589f88c8ac2578572_265d8760.png',
+    downloadFilename: 'Coastmark-Brand-Consistency-Quick-Reference-Sheet.png',
   },
   {
-    id: 'brand-readiness',
-    title: 'Brand & Digital Readiness Check',
-    subtitle: 'Ensure your online presence reflects the quality of your business.',
-    icon: Palette,
-    items: [
-      'Keep business hours, contact details, and service descriptions up to date',
-      'Verify your Google Business Profile displays current photos and info',
-      'Use matching fonts, colors, and logo placement across flyers and social posts',
-      'Refresh outdated website copy or seasonal promotions each quarter',
-    ],
-  },
-  {
-    id: 'delegation-prep',
+    id: 'preparing-to-hand-off-tasks',
     title: 'Preparing to Hand Off Tasks',
-    subtitle: 'Make working with a business support partner smooth from day one.',
-    icon: Compass,
-    items: [
-      'List recurring weekly tasks that take time away from your core work',
-      'Gather brand files, logos, and standard templates in one shared folder',
-      'Note preferred tone of voice and common answers to customer questions',
-      'Start with one clear priority area and build a steady monthly routine',
-    ],
+    thumbnailSrc: '/assets/aistudio/file_00000000c61c81f5bf3cc3378a9b9c0c_853ba12e.png',
+    thumbnailAlt:
+      'Coastmark Business Studio Preparing to Hand Off Tasks downloadable tip sheet thumbnail.',
+    downloadHref: '/assets/aistudio/file_00000000d36081f58a5b35117bb35fde_43dfe39f.png',
+    downloadFilename: 'Coastmark-Preparing-to-Hand-Off-Tasks.png',
+  },
+  {
+    id: 'brand-digital-readiness-check',
+    title: 'Brand & Digital Readiness Check',
+    thumbnailSrc: '/assets/aistudio/file_000000000b7881f58ab6720788eb1b31_ebd5ec9c.png',
+    thumbnailAlt:
+      'Coastmark Business Studio Brand & Digital Readiness Check downloadable tip sheet thumbnail.',
+    downloadHref: '/assets/aistudio/file_000000006b6881f58798673ec1973b57_c41bb56d.png',
+    downloadFilename: 'Coastmark-Brand-and-Digital-Readiness-Check.png',
   },
 ];
 
@@ -171,43 +163,105 @@ const RESOURCE_VIDEOS = [
 interface ResourceDocumentItem {
   id: string;
   title: string;
-  description: string;
-  href?: string;
-  imageSrc?: string;
-  imageAlt?: string;
-  actionLabel?: string;
+  href: string;
+  imageSrc: string;
+  imageAlt: string;
+  actionLabel: string;
 }
 
-const FEATURED_RESOURCE_DOCUMENT: ResourceDocumentItem = {
-  id: 'coastmark-research-paper',
-  title: 'Coastmark Business Studio Research Paper: The Business Behind Your Business',
-  description:
-    'Market research exploring the hidden administrative and operational workload small business owners face—and the growing need for dependable support.',
-  href: '/assets/aistudio/Coastmark_Research_Report_e05b95f8.pdf',
-  imageSrc: '/assets/aistudio/file_00000000f70481f589c3b52fbf4ab5db_ea4956ab.png',
-  imageAlt:
-    'Coastmark Business Studio Research Paper — The Business Behind Your Business cover.',
-  actionLabel: 'Open Research Paper (PDF)',
-};
+const COASTMARK_RESEARCH_PAPERS: readonly ResourceDocumentItem[] = [
+  {
+    id: 'business-behind-your-business',
+    title: 'The Business Behind Your Business',
+    href: '/assets/aistudio/01_Coastmark_Small_Business_Support_Research_Report_e05b95f8.pdf',
+    imageSrc: '/assets/aistudio/01-business-behind-your-business-thumbnail_1__12a87d30.png',
+    imageAlt:
+      'Coastmark Business Studio Research Paper 01 — The Business Behind Your Business cover.',
+    actionLabel: 'Open PDF',
+  },
+  {
+    id: 'social-media-burden',
+    title: 'The Small Business Social Media Burden',
+    href: '/assets/aistudio/02_Coastmark_Social_Media_Burden_Research_Report_6fce62b1.pdf',
+    imageSrc: '/assets/aistudio/02-social-media-burden-thumbnail_1__ecade03e.png',
+    imageAlt:
+      'Coastmark Business Studio Research Paper 02 — The Small Business Social Media Burden cover.',
+    actionLabel: 'Open PDF',
+  },
+  {
+    id: 'cost-of-keeping-up',
+    title: 'The Cost of Keeping Up',
+    href: '/assets/aistudio/03_Coastmark_Research_The_Cost_of_Keeping_Up_2f276663.pdf',
+    imageSrc: '/assets/aistudio/03-cost-of-keeping-up-thumbnail_1__c2a3c718.png',
+    imageAlt:
+      'Coastmark Business Studio Research Paper 03 — The Cost of Keeping Up cover.',
+    actionLabel: 'Open PDF',
+  },
+  {
+    id: 'human-side-of-ai',
+    title: 'The Human Side of Artificial Intelligence',
+    href: '/assets/aistudio/04_Coas7tmark_Research_04_The_Human_Side_of_AI_1__ed154704.pdf',
+    imageSrc: '/assets/aistudio/04-human-side-of-ai-thumbnail_1__a7e7306a.png',
+    imageAlt:
+      'Coastmark Business Studio Research Paper 04 — The Human Side of Artificial Intelligence cover.',
+    actionLabel: 'Open PDF',
+  },
+  {
+    id: 'beyond-the-website',
+    title: 'Beyond the Website',
+    href: '/assets/aistudio/05_Coastmark_Research_Paper_05_Beyond_the_Website_Reformatted_4f30ed6b.pdf',
+    imageSrc: '/assets/aistudio/05-beyond-the-website-thumbnail_1__8664b631.png',
+    imageAlt:
+      'Coastmark Business Studio Research Paper 05 — Beyond the Website cover.',
+    actionLabel: 'Open PDF',
+  },
+];
 
-const RESOURCE_DOCUMENTS: readonly ResourceDocumentItem[] = [
+const COASTMARK_SAMPLE_DOCUMENTS: readonly ResourceDocumentItem[] = [
   {
-    id: 'onboarding-checklist-doc',
-    title: 'New Client Onboarding & Access Checklist',
-    description:
-      'A straightforward guide to gathering brand assets, website logins, and communication preferences before getting started.',
+    id: 'discovery-questionnaire-sample',
+    title: 'Discovery Questionnaire',
+    href: '/assets/aistudio/02_sample_Coastmark_Discovery_Questionnaire_Revised_6dd661b3.pdf',
+    imageSrc: '/assets/aistudio/02_2839a8cf.png',
+    imageAlt:
+      'Coastmark Business Studio Client Services 02 — Sample Discovery Questionnaire cover.',
+    actionLabel: 'Open Sample PDF',
   },
   {
-    id: 'content-calendar-doc',
-    title: 'Monthly Social Media Content Planner',
-    description:
-      'A practical planning sheet for mapping out posts, captions, and graphic needs across Facebook and Instagram.',
+    id: 'individual-service-schedule-sample',
+    title: 'Individual Service Schedule',
+    href: '/assets/aistudio/04_sample_Coastmark_Individual_Service_Schedule_66ee29a9.pdf',
+    imageSrc: '/assets/aistudio/04_c63238d7.png',
+    imageAlt:
+      'Coastmark Business Studio Client Services 04 — Sample Individual Service Schedule cover.',
+    actionLabel: 'Open Sample PDF',
   },
   {
-    id: 'brand-quickstart-doc',
-    title: 'Brand Consistency Quick-Reference Sheet',
-    description:
-      'A single-page template for keeping your business colors, fonts, taglines, and contact details consistent everywhere.',
+    id: 'mutual-confidentiality-agreement-sample',
+    title: 'Mutual Confidentiality Agreement',
+    href: '/assets/aistudio/06_sample_Coastmark_Mutual_Confidentiality_Agreement_0b887e36.pdf',
+    imageSrc: '/assets/aistudio/06_ae9d3b75.png',
+    imageAlt:
+      'Coastmark Business Studio Client Services 06 — Sample Mutual Confidentiality Agreement cover.',
+    actionLabel: 'Open Sample PDF',
+  },
+  {
+    id: 'monthly-client-activity-report-sample',
+    title: 'Monthly Client Activity Report',
+    href: '/assets/aistudio/07_sample_Coastmark_Monthly_Client_Activity_Report_86b9a508.pdf',
+    imageSrc: '/assets/aistudio/07_4a4d3f6d.png',
+    imageAlt:
+      'Coastmark Business Studio Client Services 07 — Sample Monthly Client Activity Report cover.',
+    actionLabel: 'Open Sample PDF',
+  },
+  {
+    id: 'coastmark-overview-leaflet',
+    title: 'Coastmark Overview Leaflet',
+    href: '/assets/aistudio/Coastmark_Leaflet_6_Page_f6054938.pdf',
+    imageSrc: '/assets/aistudio/file_000000001a1481f594df29af77b09316_06d6ed1b.png',
+    imageAlt:
+      'Coastmark Business Studio Overview Leaflet — Your business. Better supported.',
+    actionLabel: 'Open PDF',
   },
 ];
 
@@ -677,6 +731,122 @@ function CaseStudiesShowcase({
         <p className="text-xs font-light text-[#5A718B]">
           We take client privacy seriously, the case studies are fictionalized.
         </p>
+      </div>
+    </div>
+  );
+}
+
+function DocumentThumbnailCard({
+  doc,
+  className = '',
+}: {
+  doc: ResourceDocumentItem;
+  className?: string;
+}) {
+  return (
+    <a
+      href={doc.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`group rounded-2xl bg-white border border-[#D4DCE4] p-2.5 sm:p-3 flex flex-col justify-between gap-2.5 shadow-2xs hover:border-[#052954]/45 hover:shadow-sm transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954] ${className}`}
+    >
+      <div className="aspect-[17/22] rounded-xl border border-[#D4DCE4] bg-white overflow-hidden">
+        <img
+          src={doc.imageSrc}
+          alt={doc.imageAlt}
+          referrerPolicy="no-referrer"
+          className="w-full h-full block object-contain transition-transform duration-200 group-hover:scale-[1.01]"
+        />
+      </div>
+
+      <div className="flex flex-col gap-1 px-0.5">
+        <h3 className="text-xs sm:text-sm font-semibold tracking-tight text-[#052954] leading-snug">
+          {doc.title}
+        </h3>
+        <span className="inline-flex items-center gap-1 text-xs font-medium text-[#3B5572] group-hover:text-[#052954]">
+          <span>{doc.actionLabel}</span>
+          <ExternalLink className="w-3 h-3" aria-hidden="true" />
+        </span>
+      </div>
+    </a>
+  );
+}
+
+function DocumentsSection() {
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollResearchPapers = (direction: 'left' | 'right') => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    const distance = Math.max(container.clientWidth * 0.75, 240);
+    container.scrollBy({
+      left: direction === 'left' ? -distance : distance,
+      behavior: 'smooth',
+    });
+  };
+
+  return (
+    <div className="space-y-8">
+      <div className="space-y-4">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-[#052954]">
+              Coastmark Research Papers
+            </h2>
+            <p className="mt-1 text-sm text-[#2A496B] max-w-[65ch]">
+              Research reports and publications exploring small business operations, digital presence, and support.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => scrollResearchPapers('left')}
+              aria-label="Scroll Coastmark Research Papers left"
+              className="w-9 h-9 rounded-lg bg-white border border-[#D4DCE4] text-[#052954] flex items-center justify-center hover:bg-[#E8EEF3] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
+            >
+              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollResearchPapers('right')}
+              aria-label="Scroll Coastmark Research Papers right"
+              className="w-9 h-9 rounded-lg bg-white border border-[#D4DCE4] text-[#052954] flex items-center justify-center hover:bg-[#E8EEF3] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
+            >
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        <div
+          ref={scrollContainerRef}
+          className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory scroll-smooth"
+        >
+          {COASTMARK_RESEARCH_PAPERS.map((paper) => (
+            <DocumentThumbnailCard
+              key={paper.id}
+              doc={paper}
+              className="w-[46%] sm:w-[31%] lg:w-[23.5%] shrink-0 snap-start"
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className="pt-6 border-t border-[#D4DCE4] space-y-4">
+        <div>
+          <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-[#052954]">
+            Sample Documents &amp; Brochure
+          </h2>
+          <p className="mt-1 text-sm text-[#2A496B] max-w-[65ch]">
+            Examples of onboarding, service scheduling, confidentiality, monthly reporting, and the Coastmark overview leaflet.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 items-start">
+          {COASTMARK_SAMPLE_DOCUMENTS.map((doc) => (
+            <DocumentThumbnailCard key={doc.id} doc={doc} />
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -1264,37 +1434,72 @@ export function PrototypePage({ page }: PrototypePageProps) {
           >
             {activeResourceTab === 'tips' ? (
               <div className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
-                  {RESOURCE_GUIDES.map((guide) => {
-                    const GuideIcon = guide.icon;
-                    return (
-                      <article
-                        key={guide.id}
-                        className="rounded-xl bg-white border border-[#D4DCE4] p-5 sm:p-6 flex flex-col"
-                      >
-                        <div className="flex items-center gap-3.5 mb-3">
-                          <div className="w-10 h-10 rounded-lg bg-[#E8EEF3] text-[#052954] flex items-center justify-center shrink-0">
-                            <GuideIcon className="w-5 h-5" aria-hidden="true" />
+                <div>
+                  <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-[#052954]">
+                    Tips &amp; Downloadable Checklists
+                  </h2>
+                  <p className="mt-1 text-sm text-[#2A496B] max-w-[65ch]">
+                    Click any thumbnail below to download a practical printable sheet for your business.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 items-start">
+                  {RESOURCE_TIPS.map((tip) => {
+                    const cardContent = (
+                      <>
+                        {tip.thumbnailSrc ? (
+                          <div className="aspect-square rounded-xl border border-[#D4DCE4] bg-white overflow-hidden">
+                            <img
+                              src={tip.thumbnailSrc}
+                              alt={tip.thumbnailAlt ?? tip.title}
+                              referrerPolicy="no-referrer"
+                              className="w-full h-full block object-cover transition-transform duration-200 group-hover:scale-[1.01]"
+                            />
                           </div>
-                          <h2 className="text-lg font-semibold tracking-tight text-[#052954] leading-snug">
-                            {guide.title}
-                          </h2>
+                        ) : (
+                          <div className="aspect-square rounded-xl border border-dashed border-[#CFD8E1] bg-[#F8FAFC] flex flex-col items-center justify-center gap-2 p-3 text-center">
+                            <div className="w-9 h-9 rounded-lg bg-[#E8EEF3] text-[#3B5572] flex items-center justify-center">
+                              <Lightbulb className="w-4 h-4" aria-hidden="true" />
+                            </div>
+                            <span className="text-[11px] font-medium text-[#5A718B] leading-snug">
+                              Tip Sheet Coming Soon
+                            </span>
+                          </div>
+                        )}
+
+                        <div className="flex flex-col gap-1 px-0.5">
+                          <h3 className="text-xs sm:text-sm font-semibold tracking-tight text-[#052954] leading-snug">
+                            {tip.title}
+                          </h3>
+                          {tip.downloadHref ? (
+                            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#3B5572] group-hover:text-[#052954]">
+                              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>Download Sheet</span>
+                            </span>
+                          ) : (
+                            <span className="text-[11px] font-medium uppercase tracking-wider text-[#5A718B]">
+                              Coming Soon
+                            </span>
+                          )}
                         </div>
+                      </>
+                    );
 
-                        <p className="text-sm font-medium text-[#0B3768] leading-snug">
-                          {guide.subtitle}
-                        </p>
-
-                        <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#2A496B]">
-                          {guide.items.map((item) => (
-                            <li key={item} className="flex items-start gap-2.5">
-                              <span aria-hidden="true" className="text-[#8A9BAE] select-none">
-                                •
-                              </span>
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
+                    return tip.downloadHref ? (
+                      <a
+                        key={tip.id}
+                        href={tip.downloadHref}
+                        download={tip.downloadFilename}
+                        className="group rounded-2xl bg-white border border-[#D4DCE4] p-2.5 sm:p-3 flex flex-col gap-2.5 shadow-2xs hover:border-[#052954]/45 hover:shadow-sm transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
+                      >
+                        {cardContent}
+                      </a>
+                    ) : (
+                      <article
+                        key={tip.id}
+                        className="rounded-2xl bg-white border border-[#D4DCE4] p-2.5 sm:p-3 flex flex-col gap-2.5"
+                      >
+                        {cardContent}
                       </article>
                     );
                   })}
@@ -1402,75 +1607,7 @@ export function PrototypePage({ page }: PrototypePageProps) {
                 </div>
               </div>
             ) : (
-              <div className="space-y-6">
-                <div>
-                  <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-[#052954]">
-                    Documents
-                  </h2>
-                  <p className="mt-1 text-sm text-[#2A496B] max-w-[65ch]">
-                    Research papers, templates, quick-start guides, and checklists to keep workflows and branding organized.
-                  </p>
-                </div>
-
-                <a
-                  href={FEATURED_RESOURCE_DOCUMENT.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group rounded-2xl bg-white border border-[#D4DCE4] p-4 sm:p-5 flex flex-col sm:flex-row items-center sm:items-stretch gap-5 shadow-2xs hover:border-[#052954]/45 hover:shadow-sm transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
-                >
-                  <div className="w-44 sm:w-48 shrink-0 aspect-[9/16] rounded-xl border border-[#D4DCE4] bg-white overflow-hidden">
-                    <img
-                      src={FEATURED_RESOURCE_DOCUMENT.imageSrc}
-                      alt={FEATURED_RESOURCE_DOCUMENT.imageAlt}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full block object-cover transition-transform duration-200 group-hover:scale-[1.01]"
-                    />
-                  </div>
-                  <div className="flex flex-col justify-between gap-4 py-1 text-center sm:text-left">
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#3B5572]">
-                        Featured Research Paper
-                      </p>
-                      <h3 className="mt-1.5 text-base sm:text-lg font-semibold tracking-tight text-[#052954] leading-snug">
-                        {FEATURED_RESOURCE_DOCUMENT.title}
-                      </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#2A496B] max-w-[60ch]">
-                        {FEATURED_RESOURCE_DOCUMENT.description}
-                      </p>
-                    </div>
-                    <div>
-                      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#052954] group-hover:underline">
-                        <span>{FEATURED_RESOURCE_DOCUMENT.actionLabel}</span>
-                        <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                      </span>
-                    </div>
-                  </div>
-                </a>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                  {RESOURCE_DOCUMENTS.map((doc) => (
-                    <article
-                      key={doc.id}
-                      className="rounded-xl bg-white border border-[#D4DCE4] p-5 flex flex-col justify-between gap-4"
-                    >
-                      <div>
-                        <div className="w-10 h-10 rounded-lg bg-[#E8EEF3] text-[#052954] flex items-center justify-center mb-3">
-                          <FileText className="w-5 h-5" aria-hidden="true" />
-                        </div>
-                        <h3 className="text-base font-semibold tracking-tight text-[#052954] leading-snug">
-                          {doc.title}
-                        </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-[#2A496B]">
-                          {doc.description}
-                        </p>
-                      </div>
-                      <p className="text-xs font-medium uppercase tracking-wider text-[#5A718B]">
-                        Coming Soon
-                      </p>
-                    </article>
-                  ))}
-                </div>
-              </div>
+              <DocumentsSection />
             )}
           </FileTabFolder>
         )}
