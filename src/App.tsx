@@ -36,7 +36,7 @@ const PAGE_SEO_METADATA: Record<PageId, { title: string; description: string }> 
   packages: {
     title: 'Packages & Pricing | Coastmark Business Studio',
     description:
-      'Compare monthly support packages from Coastmark Business Studio: Administrative Support, Social Media Support, Growth Support, and Complete Support.',
+      'Compare monthly support packages from Coastmark Business Studio: Business Essentials, Media Essentials, Coastmark Plus, and Coastmark Complete.',
   },
   resources: {
     title: 'Resources, Tips & Case Studies | Coastmark Business Studio',
@@ -59,7 +59,7 @@ const SOCIAL_LINKS = [
   {
     id: 'facebook',
     label: 'Facebook',
-    href: 'https://www.facebook.com/share/1bxAciKnvg/',
+    href: 'https://www.facebook.com/share/1CodxLXtJf/',
   },
   {
     id: 'instagram',
@@ -215,7 +215,7 @@ export default function App() {
                 className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#052954] rounded-sm"
               >
                 <img
-                  src="/assets/aistudio/Coastmark-logo_horizontal_transparent_25460f42"
+                  src="/assets/aistudio/Coastmark-logo_horizontal_transparent_25460f42.png"
                   alt="Coastmark Business Studio — Your business. Better supported."
                   referrerPolicy="no-referrer"
                   className="h-14 sm:h-[68px] md:h-[64px] lg:h-[84px] w-auto object-contain"

@@ -5,13 +5,10 @@
 
 import { type ReactNode, useLayoutEffect, useRef, useState } from 'react';
 import {
-  BookOpen,
   Briefcase,
   CalendarCheck,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Clock,
   Download,
   ExternalLink,
   FileText,
@@ -19,7 +16,6 @@ import {
   Lightbulb,
   Palette,
   Play,
-  RefreshCw,
   Share2,
   TrendingUp,
   Video,
@@ -126,7 +122,7 @@ const RESOURCE_VIDEOS = [
     title: 'The Importance of Branding',
     caption: 'Watch on YouTube',
     href: 'https://youtube.com/shorts/ufc41xZe5cA?feature=share',
-    imageSrc: '/assets/aistudio/Branding__84b3c4fc',
+    imageSrc: '/assets/aistudio/Branding__84b3c4fc.png',
     imageAlt:
       'Coastmark Business Studio — The Importance of Branding YouTube Short.',
     orientation: 'portrait',
@@ -136,7 +132,7 @@ const RESOURCE_VIDEOS = [
     title: 'Welcome',
     caption: 'Watch on YouTube',
     href: 'https://youtube.com/shorts/FhXi-8y-lQo?feature=share',
-    imageSrc: '/assets/aistudio/Welcome_8311c355',
+    imageSrc: '/assets/aistudio/Welcome_8311c355.png',
     imageAlt: 'Coastmark Business Studio — Welcome YouTube Short.',
     orientation: 'portrait',
   },
@@ -145,7 +141,7 @@ const RESOURCE_VIDEOS = [
     title: 'Details getting you down?',
     caption: 'Watch on YouTube',
     href: 'https://youtube.com/shorts/_qzn1EzejE8?feature=share',
-    imageSrc: '/assets/aistudio/Details__3b4bb568',
+    imageSrc: '/assets/aistudio/Details__3b4bb568.png',
     imageAlt: 'Coastmark Business Studio — Details getting you down? YouTube Short.',
     orientation: 'portrait',
   },
@@ -154,7 +150,7 @@ const RESOURCE_VIDEOS = [
     title: 'Vendor Fatigue',
     caption: 'Watch on YouTube',
     href: 'https://youtube.com/shorts/nkwJ3zqsLvc?feature=share',
-    imageSrc: '/assets/aistudio/Vendor_Fatigue__dc861706',
+    imageSrc: '/assets/aistudio/Vendor_Fatigue__dc861706.png',
     imageAlt: 'Coastmark Business Studio — Vendor Fatigue YouTube Short.',
     orientation: 'portrait',
   },
@@ -273,106 +269,221 @@ const PACKAGE_TABS: readonly {
 }[] = [
   {
     id: 'admin',
-    label: 'Administrative Support',
-    panelTitle: 'Administrative Support',
+    label: '01 Business Essentials',
+    panelTitle: '01 Business Essentials',
     icon: CalendarCheck,
   },
   {
     id: 'social',
-    label: 'Social Media Support',
-    panelTitle: 'Social Media Support',
+    label: '02 Media Essentials',
+    panelTitle: '02 Media Essentials',
     icon: Share2,
   },
   {
     id: 'growth',
-    label: 'Growth Support',
-    panelTitle: 'Growth Support',
+    label: '03 Coastmark Plus',
+    panelTitle: '03 Coastmark Plus',
     icon: TrendingUp,
   },
   {
     id: 'complete',
-    label: 'Complete Support',
-    panelTitle: 'Complete Support',
+    label: '04 Coastmark Complete',
+    panelTitle: '04 Coastmark Complete',
     icon: Layers,
   },
 ];
 
-const ADMIN_SUPPORT_ITEMS = [
-  'Organization',
-  'Calendar and appointment scheduling',
-  'Data entry and record keeping',
-  'Document creation and formatting',
-  'Digital file and folder organization',
-  'Customer inquiry follow-ups',
-  'General administrative assistance',
-] as const;
+interface PackageFeatureItem {
+  label: string;
+  description: string;
+}
 
-const SOCIAL_MEDIA_SUPPORT_ITEMS = [
-  'Facebook and Instagram management',
-  'Up to 8 posts per month',
-  'Up to 8 original standard graphics per month',
-  'Content planning and scheduling',
-  'Caption writing and relevant hashtags',
-  'Basic monthly performance overview',
-] as const;
+interface PackageDetails {
+  number: string;
+  title: string;
+  monthlyInvestment: string;
+  hoursLabel: string;
+  feeLabel: string;
+  summary: string;
+  features: readonly PackageFeatureItem[];
+  bestSuitedTo: string;
+}
 
-const GROWTH_SUPPORT_ITEMS = [
-  'Up to 12 posts per month across Facebook and Instagram',
-  'Up to 12 standard original graphics',
-  'Expanded promotional content',
-  'Basic website content updates',
-  'Google Business Profile updates',
-  'Local SEO support',
-  'Monthly performance tracking and recommendations',
-] as const;
+const PACKAGE_DETAILS: Record<PackageTabId, PackageDetails> = {
+  admin: {
+    number: '01',
+    title: 'Business Essentials',
+    monthlyInvestment: '$400 / month, 6 hours',
+    hoursLabel: '6',
+    feeLabel: '$400',
+    summary:
+      'Keep the everyday administration of your business organized and under control.',
+    features: [
+      {
+        label: 'Email & Inbox Organization',
+        description:
+          'Tame the clutter with streamlined folder structures and inbox triage.',
+      },
+      {
+        label: 'Calendar & Appointment Management',
+        description:
+          'Seamless scheduling so you never miss a beat with clients or partners.',
+      },
+      {
+        label: 'Data Entry & Record Keeping',
+        description: 'Clean, dependable data maintenance.',
+      },
+      {
+        label: 'Customer Inquiry Follow-Ups',
+        description:
+          'Prompt, professional communication to maintain high client satisfaction.',
+      },
+      {
+        label: 'Digital File & Folder Organization',
+        description:
+          'Intuitive cloud storage management (Google Drive) so every file is instantly accessible.',
+      },
+      {
+        label: 'General Administrative Assistance',
+        description:
+          'Flexible support tailored to your evolving business needs.',
+      },
+    ],
+    bestSuitedTo:
+      'Owners who need dependable help with routine back-office work.',
+  },
+  social: {
+    number: '02',
+    title: 'Media Essentials',
+    monthlyInvestment: '$500 / month, 6 hours',
+    hoursLabel: '6',
+    feeLabel: '$500',
+    summary:
+      'Maintain a consistent, professional social media presence without spending your own time managing it.',
+    features: [
+      {
+        label: 'Content planning',
+        description:
+          'Plan and schedule content aligned with your business and brand.',
+      },
+      {
+        label: 'Content creation',
+        description: 'Create captions and standard branded graphics.',
+      },
+      {
+        label: 'Publishing',
+        description:
+          'Manage agreed social media posting and basic profile updates.',
+      },
+      {
+        label: 'Review',
+        description:
+          'Monitor basic performance and identify opportunities to improve.',
+      },
+    ],
+    bestSuitedTo:
+      'Owners who want an active, consistent social media presence.',
+  },
+  growth: {
+    number: '03',
+    title: 'Coastmark Plus',
+    monthlyInvestment: '$1,050 / month, 16 hours',
+    hoursLabel: '16',
+    feeLabel: '$1,050',
+    summary:
+      'Combine administrative and social media assistance with additional digital and creative support.',
+    features: [
+      {
+        label: 'Combined support',
+        description: 'Business and Media Essentials included.',
+      },
+      {
+        label: 'Creative support',
+        description:
+          'Promotional graphics, expanded content and basic marketing materials.',
+      },
+      {
+        label: 'Document Creation & Formatting',
+        description:
+          'Polished, client-ready documents, spreadsheets, and templates.',
+      },
+      {
+        label: 'Digital visibility',
+        description:
+          'Basic website content and business profile updates; introductory local SEO support.',
+      },
+      {
+        label: 'Planning',
+        description: 'Monthly priorities and basic performance review.',
+      },
+    ],
+    bestSuitedTo:
+      'Businesses seeking broader support to improve organization and visibility.',
+  },
+  complete: {
+    number: '04',
+    title: 'Coastmark Complete',
+    monthlyInvestment: '$1,300 / month, 20 hours',
+    hoursLabel: '20',
+    feeLabel: '$1,300',
+    summary:
+      'A single point of contact for coordinated administrative, social media and creative services.',
+    features: [
+      {
+        label: 'Comprehensive administration',
+        description:
+          'Ongoing administrative support and business organization.',
+      },
+      {
+        label: 'Social media and campaigns',
+        description:
+          'Content planning, publishing, promotional campaigns and performance review.',
+      },
+      {
+        label: 'Creative and website support',
+        description:
+          'Branded materials, website content updates and routine maintenance.',
+      },
+      {
+        label: 'Coordinated planning',
+        description:
+          'Agreed monthly priorities, ongoing recommendations and support across all service areas.',
+      },
+    ],
+    bestSuitedTo:
+      'Businesses wanting a dependable team to support the business as a whole.',
+  },
+};
 
-const COMPLETE_SUPPORT_ITEMS = [
-  'Up to 16 posts per month across Facebook and Instagram',
-  'Up to 16 standard original graphics',
-  'Expanded promotional content',
-  'Website content maintenance',
-  'Google Business Profile maintenance',
-  'Local SEO support',
-  'Monthly strategy and performance review',
-] as const;
-
-const GENERAL_REVISIONS_PARAGRAPHS = [
-  'One revision round means one consolidated list of requested changes submitted by the client.',
-  'Minor wording, color, image, and layout adjustments are included in that round.',
-  'A complete redesign, new concept, or change in direction after approval is additional work.',
-  'Additional revisions require client approval and a separate estimate.',
-  'Logo concepts, logo revisions, and final deliverables are defined in the individual logo project agreement.',
-  'Full website projects have their own scope, timeline, revision allowance, and price.',
-] as const;
-
-const GENERAL_HOURS_BUDGETS_PARAGRAPHS = [
-  'Monthly hours are limited to the selected package allowance.',
-  'All meetings, planning, communication, revisions, production, and reporting count toward the monthly hours.',
-  'Unused hours do not roll over.',
-  'Additional hours require approval before work begins.',
-  'Additional hourly rate: $75/hour.',
-  'Advertising budgets, premium software, subscriptions, and third-party expenses are separate.',
-  'Clients provide necessary content, access, approvals, and materials on time.',
-  'Monthly work summaries are provided.',
-] as const;
-
-const GENERAL_DEFINITIONS_ITEMS = [
+const RETAINER_GUIDELINES_ITEMS: readonly PackageFeatureItem[] = [
   {
-    term: 'Posts versus graphics:',
-    description:
-      'A post shared on both Facebook and Instagram counts as one post, not two.',
+    label: 'Dedicated time',
+    description: 'Each package includes a fixed monthly hour allowance.',
   },
   {
-    term: 'Standard graphics:',
+    label: 'Flexible support',
     description:
-      'The included allowance covers single-image designs, not multi-slide carousels or elaborate campaign designs.',
+      'Work is prioritized within the package scope and shared monthly allowance; listed services are not unlimited or separate hour allocations.',
   },
   {
-    term: 'Website maintenance:',
+    label: 'Additional hours',
     description:
-      'Routine updates only. New pages, functionality, redesigns, and technical troubleshooting are separately quoted.',
+      'Extra work requires prior client approval and is billed separately at an agreed rate.',
   },
-] as const;
+  {
+    label: 'Monthly allocation',
+    description: 'Unused hours do not automatically roll over.',
+  },
+  {
+    label: 'Separate costs',
+    description:
+      'Advertising spend, premium software and third-party expenses are excluded.',
+  },
+  {
+    label: 'Monthly reporting',
+    description: 'Clients receive a summary of completed work.',
+  },
+];
 
 interface CaseStudy {
   id: string;
@@ -400,7 +511,7 @@ const CASE_STUDIES: readonly CaseStudy[] = [
     id: 'turner-home-improvements',
     title: 'Turner Home Improvements',
     subtitle: 'Brunswick, Maine · Residential Contracting',
-    imageSrc: '/assets/aistudio/Cs2_a031a24e',
+    imageSrc: '/assets/aistudio/Cs2_a031a24e.png',
     imageAlt:
       'Case study illustrating how Coastmark Business Studio supports Turner Home Improvements',
     summary: [
@@ -859,19 +970,8 @@ export function PrototypePage({ page }: PrototypePageProps) {
   const [activePackageTab, setActivePackageTab] = useState<PackageTabId>('admin');
   const [activeResourceTab, setActiveResourceTab] = useState<ResourceTabId>('tips');
   const [selectedCaseStudyId, setSelectedCaseStudyId] = useState<string>(CASE_STUDIES[0].id);
-  const [expandedInfoPanels, setExpandedInfoPanels] = useState<{
-    revisions: boolean;
-    hoursBudgets: boolean;
-    definitions: boolean;
-  }>({
-    revisions: false,
-    hoursBudgets: false,
-    definitions: false,
-  });
 
-  const activePackageLabel =
-    PACKAGE_TABS.find((tab) => tab.id === activePackageTab)?.panelTitle ??
-    'Administrative Support';
+  const selectedPackage = PACKAGE_DETAILS[activePackageTab];
   const selectedCaseStudy =
     CASE_STUDIES.find((study) => study.id === selectedCaseStudyId) ?? CASE_STUDIES[0];
 
@@ -1078,285 +1178,71 @@ export function PrototypePage({ page }: PrototypePageProps) {
               ariaLabel="Service package options"
               idPrefix="package"
             >
-              <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-[#052954]">
-                {activePackageLabel}
-              </h3>
+              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+                <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-[#052954]">
+                  <span className="text-[#3B5572] font-medium mr-2 tabular-nums">
+                    {selectedPackage.number}
+                  </span>
+                  {selectedPackage.title}
+                </h3>
+                <p className="text-sm font-medium text-[#052954]">
+                  Monthly investment:{' '}
+                  <span className="font-semibold">{selectedPackage.monthlyInvestment}</span>
+                </p>
+              </div>
 
-                {activePackageTab === 'admin' ? (
-                  <>
-                    <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-sm sm:text-[15px] leading-relaxed text-[#2A496B]">
-                      {ADMIN_SUPPORT_ITEMS.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5">
-                          <span aria-hidden="true" className="text-[#8A9BAE] select-none">
-                            •
-                          </span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+              <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#2A496B] max-w-[68ch]">
+                {selectedPackage.summary}
+              </p>
 
-                    <div className="mt-6 pt-5 border-t border-[#D4DCE4] flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 text-sm sm:text-[15px] text-[#2A496B]">
-                      <div className="space-y-2">
-                        <p>
-                          <span className="font-semibold text-[#052954]">Graphics:</span> Not included.
-                        </p>
-                        <p>
-                          <span className="font-semibold text-[#052954]">Revisions:</span> One revision round per document or project, where applicable.
-                        </p>
-                      </div>
+              <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-sm sm:text-[15px] leading-relaxed text-[#2A496B]">
+                {selectedPackage.features.map((item) => (
+                  <li key={item.label} className="flex items-start gap-2.5">
+                    <span aria-hidden="true" className="text-[#8A9BAE] select-none">
+                      •
+                    </span>
+                    <span>
+                      <span className="font-semibold text-[#052954]">{item.label}:</span>{' '}
+                      {item.description}
+                    </span>
+                  </li>
+                ))}
+              </ul>
 
-                      <div className="ml-auto shrink-0 rounded-xl bg-white border border-[#D4DCE4] px-4 py-2.5 text-sm leading-relaxed text-[#2A496B] whitespace-nowrap">
-                        <span className="font-semibold text-[#052954]">Monthly</span>
-                        <br />
-                        Hours : 6 <span className="mx-1.5 text-[#9EB0C4]">|</span> Fee : $400
-                      </div>
-                    </div>
-                  </>
-                ) : activePackageTab === 'social' ? (
-                  <>
-                    <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#2A496B] max-w-[65ch]">
-                      For businesses looking for consistent social media content and a more professional online presence.
-                    </p>
+              <div className="mt-6 pt-5 border-t border-[#D4DCE4] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-sm sm:text-[15px] text-[#2A496B]">
+                <p>
+                  <span className="font-semibold text-[#052954]">Best suited to:</span>{' '}
+                  {selectedPackage.bestSuitedTo}
+                </p>
 
-                    <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-sm sm:text-[15px] leading-relaxed text-[#2A496B]">
-                      {SOCIAL_MEDIA_SUPPORT_ITEMS.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5">
-                          <span aria-hidden="true" className="text-[#8A9BAE] select-none">
-                            •
-                          </span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-6 pt-5 border-t border-[#D4DCE4] flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 text-sm sm:text-[15px] text-[#2A496B]">
-                      <div className="space-y-2">
-                        <p>
-                          <span className="font-semibold text-[#052954]">Graphics:</span> One standard graphic per original post.
-                        </p>
-                        <p>
-                          <span className="font-semibold text-[#052954]">Revisions:</span> One consolidated revision round per graphic.
-                        </p>
-                      </div>
-
-                      <div className="ml-auto shrink-0 rounded-xl bg-white border border-[#D4DCE4] px-4 py-2.5 text-sm leading-relaxed text-[#2A496B] whitespace-nowrap">
-                        <span className="font-semibold text-[#052954]">Monthly</span>
-                        <br />
-                        Hours : 10 <span className="mx-1.5 text-[#9EB0C4]">|</span> Fee : $400
-                      </div>
-                    </div>
-                  </>
-                ) : activePackageTab === 'growth' ? (
-                  <>
-                    <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#2A496B] max-w-[65ch]">
-                      For businesses ready to expand their digital presence and improve online visibility.
-                    </p>
-
-                    <p className="mt-5 text-sm sm:text-[15px] font-semibold text-[#052954]">
-                      Includes Administrative and Social Media Support
-                    </p>
-
-                    <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-sm sm:text-[15px] leading-relaxed text-[#2A496B]">
-                      {GROWTH_SUPPORT_ITEMS.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5">
-                          <span aria-hidden="true" className="text-[#8A9BAE] select-none">
-                            •
-                          </span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-6 pt-5 border-t border-[#D4DCE4] flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 text-sm sm:text-[15px] text-[#2A496B]">
-                      <div className="space-y-2">
-                        <p>
-                          <span className="font-semibold text-[#052954]">Graphics:</span> One standard graphic per original post.
-                        </p>
-                        <p>
-                          <span className="font-semibold text-[#052954]">Revisions:</span> One consolidated revision round per graphic.
-                        </p>
-                        <p>
-                          <span className="font-semibold text-[#052954]">Website:</span> Minor text, image, and content updates only.
-                        </p>
-                      </div>
-
-                      <div className="ml-auto shrink-0 rounded-xl bg-white border border-[#D4DCE4] px-4 py-2.5 text-sm leading-relaxed text-[#2A496B] whitespace-nowrap">
-                        <span className="font-semibold text-[#052954]">Monthly</span>
-                        <br />
-                        Hours : 12 <span className="mx-1.5 text-[#9EB0C4]">|</span> Fee : $800
-                      </div>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <p className="mt-4 text-sm sm:text-[15px] font-semibold text-[#052954]">
-                      Includes Administrative Support &amp; Social Media Support
-                    </p>
-
-                    <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-sm sm:text-[15px] leading-relaxed text-[#2A496B]">
-                      {COMPLETE_SUPPORT_ITEMS.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5">
-                          <span aria-hidden="true" className="text-[#8A9BAE] select-none">
-                            •
-                          </span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-6 pt-5 border-t border-[#D4DCE4] flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 text-sm sm:text-[15px] text-[#2A496B]">
-                      <div className="space-y-2">
-                        <p>
-                          <span className="font-semibold text-[#052954]">Graphics:</span> One standard graphic per original post.
-                        </p>
-                        <p>
-                          <span className="font-semibold text-[#052954]">Revisions:</span> One consolidated revision round per graphic.
-                        </p>
-                      </div>
-
-                      <div className="ml-auto shrink-0 rounded-xl bg-white border border-[#D4DCE4] px-4 py-2.5 text-sm leading-relaxed text-[#2A496B] whitespace-nowrap">
-                        <span className="font-semibold text-[#052954]">Monthly</span>
-                        <br />
-                        Hours : 20 <span className="mx-1.5 text-[#9EB0C4]">|</span> Fee : $1200
-                      </div>
-                    </div>
-                  </>
-                )}
-            </FileTabFolder>
-
-            <div className="mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-start">
-                <div className="rounded-xl bg-[#F8FAFC] border border-[#D4DCE4] flex flex-col">
-                  <h3>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setExpandedInfoPanels((prev) => ({
-                          ...prev,
-                          revisions: !prev.revisions,
-                        }))
-                      }
-                      aria-expanded={expandedInfoPanels.revisions}
-                      aria-controls="package-info-revisions"
-                      className="w-full px-4 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-3 text-left rounded-xl cursor-pointer hover:bg-white/60 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
-                    >
-                      <span className="flex items-center gap-3">
-                        <span className="w-8 h-8 rounded-lg bg-[#E8EEF3] text-[#052954] flex items-center justify-center shrink-0">
-                          <RefreshCw className="w-4 h-4" aria-hidden="true" />
-                        </span>
-                        <span className="text-sm sm:text-base font-semibold tracking-tight text-[#052954]">
-                          Revisions
-                        </span>
-                      </span>
-                      <ChevronDown
-                        className={`w-4 h-4 shrink-0 text-[#3B5572] transition-transform duration-200 ${
-                          expandedInfoPanels.revisions ? 'rotate-180' : ''
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </button>
-                  </h3>
-
-                  {expandedInfoPanels.revisions && (
-                    <div
-                      id="package-info-revisions"
-                      className="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 space-y-2.5 text-xs sm:text-[13px] leading-relaxed text-[#2A496B]"
-                    >
-                      {GENERAL_REVISIONS_PARAGRAPHS.map((paragraph) => (
-                        <p key={paragraph}>{paragraph}</p>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                <div className="rounded-xl bg-[#F8FAFC] border border-[#D4DCE4] flex flex-col">
-                  <h3>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setExpandedInfoPanels((prev) => ({
-                          ...prev,
-                          hoursBudgets: !prev.hoursBudgets,
-                        }))
-                      }
-                      aria-expanded={expandedInfoPanels.hoursBudgets}
-                      aria-controls="package-info-hours-budgets"
-                      className="w-full px-4 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-3 text-left rounded-xl cursor-pointer hover:bg-white/60 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
-                    >
-                      <span className="flex items-center gap-3">
-                        <span className="w-8 h-8 rounded-lg bg-[#E8EEF3] text-[#052954] flex items-center justify-center shrink-0">
-                          <Clock className="w-4 h-4" aria-hidden="true" />
-                        </span>
-                        <span className="text-sm sm:text-base font-semibold tracking-tight text-[#052954]">
-                          Hours &amp; Budgets
-                        </span>
-                      </span>
-                      <ChevronDown
-                        className={`w-4 h-4 shrink-0 text-[#3B5572] transition-transform duration-200 ${
-                          expandedInfoPanels.hoursBudgets ? 'rotate-180' : ''
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </button>
-                  </h3>
-
-                  {expandedInfoPanels.hoursBudgets && (
-                    <div
-                      id="package-info-hours-budgets"
-                      className="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 space-y-2.5 text-xs sm:text-[13px] leading-relaxed text-[#2A496B]"
-                    >
-                      {GENERAL_HOURS_BUDGETS_PARAGRAPHS.map((paragraph) => (
-                        <p key={paragraph}>{paragraph}</p>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                <div className="rounded-xl bg-[#F8FAFC] border border-[#D4DCE4] flex flex-col">
-                  <h3>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setExpandedInfoPanels((prev) => ({
-                          ...prev,
-                          definitions: !prev.definitions,
-                        }))
-                      }
-                      aria-expanded={expandedInfoPanels.definitions}
-                      aria-controls="package-info-definitions"
-                      className="w-full px-4 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-3 text-left rounded-xl cursor-pointer hover:bg-white/60 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
-                    >
-                      <span className="flex items-center gap-3">
-                        <span className="w-8 h-8 rounded-lg bg-[#E8EEF3] text-[#052954] flex items-center justify-center shrink-0">
-                          <BookOpen className="w-4 h-4" aria-hidden="true" />
-                        </span>
-                        <span className="text-sm sm:text-base font-semibold tracking-tight text-[#052954]">
-                          Definitions
-                        </span>
-                      </span>
-                      <ChevronDown
-                        className={`w-4 h-4 shrink-0 text-[#3B5572] transition-transform duration-200 ${
-                          expandedInfoPanels.definitions ? 'rotate-180' : ''
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </button>
-                  </h3>
-
-                  {expandedInfoPanels.definitions && (
-                    <div
-                      id="package-info-definitions"
-                      className="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 space-y-2.5 text-xs sm:text-[13px] leading-relaxed text-[#2A496B]"
-                    >
-                      {GENERAL_DEFINITIONS_ITEMS.map((item) => (
-                        <p key={item.term}>
-                          <span className="font-semibold text-[#052954]">{item.term}</span>{' '}
-                          {item.description}
-                        </p>
-                      ))}
-                    </div>
-                  )}
+                <div className="ml-auto shrink-0 rounded-xl bg-white border border-[#D4DCE4] px-4 py-2.5 text-sm leading-relaxed text-[#2A496B] whitespace-nowrap">
+                  <span className="font-semibold text-[#052954]">Monthly</span>
+                  <br />
+                  Hours : {selectedPackage.hoursLabel}{' '}
+                  <span className="mx-1.5 text-[#9EB0C4]">|</span> Fee : {selectedPackage.feeLabel}
                 </div>
               </div>
+            </FileTabFolder>
+
+            <div className="mt-6 sm:mt-8 rounded-xl bg-[#F8FAFC] border border-[#D4DCE4] p-5 sm:p-7">
+              <h3 className="text-base sm:text-lg font-semibold tracking-tight text-[#052954]">
+                Retainer guidelines &amp; partnership terms
+              </h3>
+
+              <ul className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3 text-sm leading-relaxed text-[#2A496B]">
+                {RETAINER_GUIDELINES_ITEMS.map((item) => (
+                  <li key={item.label} className="flex items-start gap-2.5">
+                    <span aria-hidden="true" className="text-[#8A9BAE] select-none">
+                      •
+                    </span>
+                    <span>
+                      <span className="font-semibold text-[#052954]">{item.label}:</span>{' '}
+                      {item.description}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </>
         )}
 
